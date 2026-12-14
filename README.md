@@ -9,6 +9,8 @@ Each test lives in its own folder with an `index.html`, and is listed on the roo
 | Folder | What it checks |
 | --- | --- |
 | [`message-with-role-alert/`](message-with-role-alert/) | Is a status message announced, without a focus move, when its `role="alert"` element is (1) already in the DOM before the text arrives, or (2) inserted together with the text? |
+| [`message-with-role-status/`](message-with-role-status/) | The same check for a `role="status"` region. |
+| [`message-with-aria-live-polite/`](message-with-aria-live-polite/) | The same check for an `aria-live="polite"` region. |
 
 ## Screen reader combinations
 
