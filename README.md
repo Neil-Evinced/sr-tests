@@ -21,6 +21,7 @@ Unless a test says otherwise, test on:
 | Windows | Chrome | JAWS |
 | Windows | Firefox | JAWS |
 | macOS | Safari | VoiceOver |
+| macOS | Chrome | VoiceOver |
 | iOS | Safari | VoiceOver |
 | Android | Chrome | TalkBack |
 
