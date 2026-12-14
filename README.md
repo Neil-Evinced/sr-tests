@@ -23,6 +23,7 @@ Unless a test says otherwise, test on:
 | macOS | Safari | VoiceOver |
 | macOS | Chrome | VoiceOver |
 | iOS | Safari | VoiceOver |
+| iOS | Chrome | VoiceOver |
 | Android | Chrome | TalkBack |
 
 ## Add a test
