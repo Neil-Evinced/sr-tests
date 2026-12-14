@@ -32,7 +32,6 @@
   caption { text-align:left; font-weight:600; padding:.25rem 0 .5rem; }
   th, td { border:1px solid var(--line); padding:.4rem .5rem; text-align:left; vertical-align:top; }
   thead th { background: var(--panel); }
-  td select, td input { font: inherit; width:100%; min-width: 8rem; padding:.3rem; }
   .table-wrap { overflow-x:auto; }
   .visually-hidden { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
   footer { padding: 2rem 1rem 3rem; color: var(--muted); }
@@ -58,12 +57,13 @@
 
   <h2 id="how-h">How to test</h2>
   <ol>
-    <li>Start the screen reader, then load this page. Reload the page before each example, so every run starts from the page as it loads.</li>
+    <li>Start the screen reader, then load this page. Reload the page before each example (each example has a Reload page button), so every run starts from the page as it loads.</li>
     <li>Pick the delay below. Keep the default of 1 second unless you are checking timing: it stands in for a server round trip, and it keeps the button's own speech from overlapping the message.</li>
     <li>Move to the example's button with Tab or the screen reader's navigation (swipe on iOS and Android).</li>
     <li>Activate it (Enter or Space; double tap on iOS and Android). Do not move afterwards.</li>
     <li>Listen for 3 to 5 seconds. Does the screen reader read "Your request was canceled" with the attempt number?</li>
-    <li>Record the result in the table at the bottom. Press the button again to check a second message: the attempt number changes each time, so a repeat is a new message.</li>
+    <li>Press the button again to check a second message: the attempt number changes each time, so a repeat is a new message.</li>
+    <li>Report the result with the OS, browser and screen reader versions. The results table at the bottom is updated from the reports.</li>
   </ol>
 
   <fieldset>
@@ -78,7 +78,7 @@
     <p>The empty <code>role="alert"</code> container below has been in the DOM since the page loaded.</p>
     <div class="controls">
       <button type="button" id="ex1-btn">Cancel request (Example 1)</button>
-      <button type="button" class="secondary" id="ex1-reset">Reset Example 1</button>
+      <button type="button" class="secondary reload">Reload page</button>
     </div>
     <div id="ex1-region" role="alert" class="msg"></div>
     <h3 id="ex1-dom-h">Current markup</h3>
@@ -90,7 +90,7 @@
     <p>The container below is a plain <code>div</code> with no role. The button inserts a new <code>role="alert"</code> element that already holds the message, in one DOM operation.</p>
     <div class="controls">
       <button type="button" id="ex2-btn">Cancel request (Example 2)</button>
-      <button type="button" class="secondary" id="ex2-reset">Reset Example 2</button>
+      <button type="button" class="secondary reload">Reload page</button>
     </div>
     <div id="ex2-slot" class="slot"></div>
     <h3 id="ex2-dom-h">Current markup</h3>
@@ -98,7 +98,6 @@
   </section>
 
   <h2 id="results-h">Results</h2>
-  <p>Results are saved in this browser only. Use "Copy results as Markdown" to share them.</p>
   <div class="table-wrap">
     <table id="results">
       <caption>Screen reader results for Example 1 and Example 2</caption>
@@ -110,18 +109,45 @@
           <th scope="col">Versions tested</th>
           <th scope="col">Example 1 (pre-rendered)</th>
           <th scope="col">Example 2 (injected)</th>
-          <th scope="col">Notes</th>
+          <th scope="col">Tested on</th>
         </tr>
       </thead>
-      <tbody></tbody>
+      <tbody>
+        <tr>
+          <th scope="row">Windows</th><td>Firefox</td><td>NVDA</td>
+          <td>Windows 11, Firefox 162.0 (64-bit), NVDA 2026.6</td>
+          <td>Announced</td><td>Announced</td><td>2026-12-14</td>
+        </tr>
+        <tr>
+          <th scope="row">Windows</th><td>Chrome</td><td>NVDA</td>
+          <td>Windows 11, Chrome 159.0.8154.58, NVDA 2026.6</td>
+          <td>Announced</td><td>Announced</td><td>2026-12-14</td>
+        </tr>
+        <tr>
+          <th scope="row">Windows</th><td>Chrome</td><td>JAWS</td>
+          <td>Windows 11, Chrome 159.0.8154.58, JAWS 2026.2605.43</td>
+          <td>Announced</td><td>Announced</td><td>2026-12-14</td>
+        </tr>
+        <tr>
+          <th scope="row">Windows</th><td>Firefox</td><td>JAWS</td>
+          <td>Windows 11, Firefox 162.0 (64-bit), JAWS 2026.2605.43</td>
+          <td>Announced</td><td>Announced</td><td>2026-12-14</td>
+        </tr>
+        <tr>
+          <th scope="row">macOS</th><td>Safari</td><td>VoiceOver</td>
+          <td>Not tested yet</td><td>Not tested yet</td><td>Not tested yet</td><td></td>
+        </tr>
+        <tr>
+          <th scope="row">iOS</th><td>Safari</td><td>VoiceOver</td>
+          <td>Not tested yet</td><td>Not tested yet</td><td>Not tested yet</td><td></td>
+        </tr>
+        <tr>
+          <th scope="row">Android</th><td>Chrome</td><td>TalkBack</td>
+          <td>Not tested yet</td><td>Not tested yet</td><td>Not tested yet</td><td></td>
+        </tr>
+      </tbody>
     </table>
   </div>
-  <div class="controls">
-    <button type="button" id="copy-md">Copy results as Markdown</button>
-    <button type="button" class="secondary" id="clear-results">Clear results</button>
-  </div>
-  <div id="results-status" role="status"></div>
-  <pre id="md-out" hidden></pre>
 </main>
 
 <footer>
@@ -151,11 +177,6 @@
       showDom();
     }, delay());
   });
-  $('ex1-reset').addEventListener('click', () => {
-    clearTimeout(timers.ex1);
-    $('ex1-region').textContent = '';
-    showDom();
-  });
 
   // Example 2: no alert element exists; a new one is inserted together with its text.
   $('ex2-btn').addEventListener('click', () => {
@@ -171,113 +192,10 @@
       showDom();
     }, delay());
   });
-  $('ex2-reset').addEventListener('click', () => {
-    clearTimeout(timers.ex2);
-    $('ex2-slot').replaceChildren();
-    showDom();
-  });
 
   showDom();
 
-  // Results table
-  const COMBOS = [
-    ['Windows', 'Firefox', 'NVDA'],
-    ['Windows', 'Chrome', 'JAWS'],
-    ['macOS', 'Safari', 'VoiceOver'],
-    ['iOS', 'Safari', 'VoiceOver'],
-    ['Android', 'Chrome', 'TalkBack'],
-  ];
-  const OUTCOMES = ['Not tested', 'Announced', 'Not announced', 'Partly or late'];
-  const KEY = 'sr-tests:message-with-role-alert:results';
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
-
-  const tbody = document.querySelector('#results tbody');
-  COMBOS.forEach(([os, ua, sr], i) => {
-    const id = `r${i}`;
-    const name = `${os}, ${ua}, ${sr}`;
-    const row = saved[id] || {};
-    const tr = document.createElement('tr');
-    const select = (field, label) => {
-      const s = document.createElement('select');
-      s.dataset.field = field;
-      s.setAttribute('aria-label', `${label}, ${name}`);
-      OUTCOMES.forEach((o) => { const opt = document.createElement('option'); opt.textContent = o; s.append(opt); });
-      s.value = row[field] || OUTCOMES[0];
-      return s;
-    };
-    const input = (field, label, placeholder) => {
-      const t = document.createElement('input');
-      t.type = 'text';
-      t.dataset.field = field;
-      t.setAttribute('aria-label', `${label}, ${name}`);
-      t.placeholder = placeholder;
-      t.value = row[field] || '';
-      return t;
-    };
-    const cell = (content, header) => {
-      const c = document.createElement(header ? 'th' : 'td');
-      if (header) c.scope = 'row';
-      if (typeof content === 'string') c.textContent = content; else c.append(content);
-      return c;
-    };
-    tr.dataset.id = id;
-    tr.append(
-      cell(os, true), cell(ua), cell(sr),
-      cell(input('versions', 'Versions tested', 'OS, browser, SR versions')),
-      cell(select('ex1', 'Example 1 result')),
-      cell(select('ex2', 'Example 2 result')),
-      cell(input('notes', 'Notes', 'What was read, timing')),
-    );
-    tbody.append(tr);
-  });
-
-  const collect = () => {
-    const out = {};
-    tbody.querySelectorAll('tr').forEach((tr) => {
-      const r = {};
-      tr.querySelectorAll('[data-field]').forEach((f) => { r[f.dataset.field] = f.value; });
-      out[tr.dataset.id] = r;
-    });
-    return out;
-  };
-  tbody.addEventListener('change', () => localStorage.setItem(KEY, JSON.stringify(collect())));
-  tbody.addEventListener('input', () => localStorage.setItem(KEY, JSON.stringify(collect())));
-
-  const status = (text) => {
-    $('results-status').textContent = '';
-    setTimeout(() => { $('results-status').textContent = text; }, 50);
-  };
-
-  $('copy-md').addEventListener('click', async () => {
-    const data = collect();
-    const esc = (s) => String(s || '').replace(/\|/g, '\\|');
-    const lines = [
-      '| OS | Browser | Screen reader | Versions | Example 1 (pre-rendered) | Example 2 (injected) | Notes |',
-      '| --- | --- | --- | --- | --- | --- | --- |',
-      ...COMBOS.map(([os, ua, sr], i) => {
-        const r = data[`r${i}`];
-        return `| ${os} | ${ua} | ${sr} | ${esc(r.versions)} | ${r.ex1} | ${r.ex2} | ${esc(r.notes)} |`;
-      }),
-    ];
-    const md = lines.join('\n');
-    try {
-      await navigator.clipboard.writeText(md);
-      status('Results copied as Markdown.');
-    } catch (e) {
-      $('md-out').hidden = false;
-      $('md-out').textContent = md;
-      status('Could not copy. The Markdown is shown below the buttons.');
-    }
-  });
-
-  $('clear-results').addEventListener('click', () => {
-    localStorage.removeItem(KEY);
-    tbody.querySelectorAll('select').forEach((s) => { s.value = OUTCOMES[0]; });
-    tbody.querySelectorAll('input').forEach((t) => { t.value = ''; });
-    $('md-out').hidden = true;
-    status('Results cleared.');
-  });
+  document.querySelectorAll('.reload').forEach((b) => b.addEventListener('click', () => location.reload()));
 })();
 </script>
 </body>

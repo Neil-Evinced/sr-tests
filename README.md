@@ -17,7 +17,9 @@ Unless a test says otherwise, test on:
 | OS | Browser | Screen reader |
 | --- | --- | --- |
 | Windows | Firefox | NVDA |
+| Windows | Chrome | NVDA |
 | Windows | Chrome | JAWS |
+| Windows | Firefox | JAWS |
 | macOS | Safari | VoiceOver |
 | iOS | Safari | VoiceOver |
 | Android | Chrome | TalkBack |
@@ -26,3 +28,4 @@ Unless a test says otherwise, test on:
 
 1. Create a folder with an `index.html`. Keep it plain HTML, CSS and JavaScript, with no build step.
 2. Add a link to it in the root `index.html` and a row to the table above.
+3. Keep the page's results table as plain text. Results are reported and the table is updated in the repo.
